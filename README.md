@@ -1,0 +1,59 @@
+# Horizon Desktop — ArcadiaUZ build
+
+A ready-to-use Windows desktop build of **Horizon**, the Minecraft: Java Edition 26.4.1 client and launcher rewritten in Rust, modified to work **without a Microsoft account**.
+
+> Based on [horizon-rust/horizon](https://github.com/horizon-rust/horizon) (GNU LGPL v3 or later). This is an independent, community-modified snapshot, not an official Horizon release.
+
+## What is different in this build
+
+- **Play without signing in.** The launcher goes straight to **Play** — no Microsoft account and no ownership screen. It plays under the **Player name** from Settings (with the name-derived offline UUID), or under the name the game saved for itself.
+- **Install / Download works for anyone.** Minecraft 26.4.1 is downloaded from Mojang's public files (version file, 67 libraries, client jar, 5,400+ assets) without an account, so a fresh launcher gets the game by itself. No separate Minecraft installation is required.
+- **Windows x64 desktop launcher** (version 0.2.0) with the changes above.
+
+## Download
+
+Prebuilt files are on the [Releases](https://github.com/ArcadiaUZ/horizon-desktop/releases) page:
+
+| File | What it is |
+|---|---|
+| `horizon-launcher-0.2.0-windows-x64.exe` | Windows launcher (x64): offline play and account-free Mojang download |
+
+If a release has no asset yet, check the commit list or build from source below.
+
+## Quick start (Windows)
+
+1. Download the `.exe` from Releases and run it.
+2. Open **Settings → Player name**, enter the name you want in game (for example `Arcadia`), then save.
+3. Click **Install** (or **Download**) the first time: it fetches Minecraft 26.4.1 from Mojang and prepares the game files.
+4. Click **Play**.
+
+No Microsoft sign-in is required at any step.
+
+## Build from source
+
+Requirements: current stable Rust (1.90+), JDK 25, Windows x64.
+
+```sh
+# launcher (its own workspace)
+cd launcher
+cargo build --release
+
+# game and helper binaries (from the repository root)
+cargo build --release -p horizon-game -p horizon-ctl --bins
+```
+
+More details: [docs/native-client.md](docs/native-client.md#run-from-a-checkout) and [docs/architecture.md](docs/architecture.md).
+
+## Project layout
+
+- `launcher/` — desktop launcher (`horizon-launcher`, GPUI)
+- `crates/` — game client, world, protocol, server, prepare tools
+- `mods/` — Horizon mods and parity exporters
+- `docs/` — architecture and developer docs
+- `research-lock.json` — pinned Minecraft 26.4.1 hashes
+
+## Credits and licence
+
+Horizon was created by Ludovic Marie and the Horizon Team at [horizon-rust/horizon](https://github.com/horizon-rust/horizon). This repository is a modified snapshot of their work with changes for offline play. Horizon is released under the [GNU LGPL, version 3 or later](LICENSE); earlier MIT-licensed code stays under the [MIT licence](LICENSES/MIT.txt). Dependencies keep their own licences — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang Synergies AB; its code and assets belong to Mojang and Microsoft under the Minecraft EULA. This repository ships no Minecraft files (no game jars, assets, or decompiled sources).
