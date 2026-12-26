@@ -34,6 +34,16 @@ If a release has no asset yet, check the commit list or build from source below.
 
 No Microsoft sign-in is required at any step. Online servers that check accounts, Realms, skins and capes still use Settings → Account.
 
+## Mobile (Android)
+
+The `mobile/` folder holds the Android port: the same Rust client cross-compiled for `aarch64-linux-android` (`libhorizon.so`) inside a Gradle app (`com.lukagejak.horizon`).
+
+➡️ **[Download `horizon-0.2.4-android-arm64.apk`](https://github.com/ArcadiaUZ/horizon-desktop/releases/download/mobile-v0.2.4/horizon-0.2.4-android-arm64.apk)** (Android 10+, arm64-v8a, 123,302,766 bytes, SHA-256 `531B8798BC69FE371A069E3DBB10BAAC019D80E58051C2F89D7B8B927E333CA5`).
+
+- Plays without a Microsoft account and downloads Minecraft 26.4.1 from Mojang, like the desktop build.
+- 0.2.4 fixes the crash on Play (`unsupported landing family`) that Minecraft 26.4.1's new `IcicleBlock` landing definition caused.
+- Build notes and hashes for every build: [mobile/BUILDS.md](mobile/BUILDS.md).
+
 ## Build from source
 
 Requirements: current stable Rust (1.90+), JDK 25, Windows x64.
