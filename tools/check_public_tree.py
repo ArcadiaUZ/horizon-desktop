@@ -39,6 +39,13 @@ FINGERPRINT_RES = [re.compile(pattern) for pattern in TABLE_FINGERPRINTS]
 
 
 def prohibited(path):
+    # The Android launcher is an embedded checkout under mobile/: its paths follow the
+    # same rules from that root, plus its own Android Java entry points (not game code).
+    if path.startswith("mobile/"):
+        inner = path[len("mobile/"):]
+        if inner.startswith("android/app/src/main/java/com/lukagejak/horizon/") and inner.endswith(".java"):
+            return False
+        return prohibited(inner)
     parsed = PurePosixPath(path)
     # Original JDK-only tools are an exact allowlist; recovered game Java stays private.
     if path in ORIGINAL_JDK_TOOLS:

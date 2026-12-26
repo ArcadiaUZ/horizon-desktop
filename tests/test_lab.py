@@ -188,6 +188,17 @@ class PublicationTests(unittest.TestCase):
             self.assertFalse(check_public_tree.prohibited(path), path)
         for path in ["tools/Minecraft.java", "tests/java/Client.java", ".local/tools/JfrSummary.java"]:
             self.assertTrue(check_public_tree.prohibited(path), path)
+        # The Android launcher snapshot under mobile/ follows the same rules, rooted at mobile/.
+        for path in ["mobile/android/app/src/main/java/com/lukagejak/horizon/HorizonActivity.java",
+                     "mobile/mods/horizon/src/test/java/dev/horizonlab/parity/ParityData.java",
+                     "mobile/tools/JfrSummary.java"]:
+            self.assertFalse(check_public_tree.prohibited(path), path)
+        for path in ["mobile/.local/minecraft/source.java", "mobile/decompiled/Foo.txt",
+                     "mobile/crates/horizon-client/src/android/Foo.java",
+                     "mobile/android/app/src/main/java/net/minecraft/Client.java",
+                     "mobile/mods/horizon/src/main/java/net/minecraft/Client.java",
+                     "mobile/tools/Minecraft.java"]:
+            self.assertTrue(check_public_tree.prohibited(path), path)
 
     def test_copied_data_fixer_tables_are_rejected_in_tree_and_history(self):
         with tempfile.TemporaryDirectory() as temp:
