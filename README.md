@@ -12,24 +12,27 @@ A ready-to-use Windows desktop build of **Horizon**, the Minecraft: Java Edition
 
 ## Download
 
-➡️ **[Download `horizon-launcher-0.2.0-windows-x64.exe`](https://github.com/ArcadiaUZ/horizon-desktop/releases/download/v0.2.0-desktop/horizon-launcher-0.2.0-windows-x64.exe)** (Windows x64, 128,991,232 bytes, SHA-256 `8AF0A9DA8493FEA739167F8E93EDEB52213A4CBA79DAC7F67D5215358ED295A5`).
+➡️ **[Download `horizon-launcher-setup.exe`](https://github.com/ArcadiaUZ/horizon-desktop/releases/download/v0.2.0-desktop/horizon-launcher-setup.exe)** — Windows x64 installer (92,509,184 bytes, SHA-256 `FC4CAF3BFDC4857368F030C65F412EAE257BA98E234D3F914701D0E742FD39A0`).
 
 The executable is not stored in the Git tree (GitHub rejects files over 100 MB); it is published as a Release asset on the [Releases](https://github.com/ArcadiaUZ/horizon-desktop/releases) page:
 
 | File | What it is |
 |---|---|
-| `horizon-launcher-0.2.0-windows-x64.exe` | Windows launcher (x64): offline play and account-free Mojang download |
+| `horizon-launcher-setup.exe` | Installer: copies the launcher to `%LOCALAPPDATA%\Programs\Horizon Launcher`, makes Start menu and Desktop shortcuts and an Uninstall entry, then opens the launcher |
+| `horizon-launcher-0.2.0-windows-x64.exe` | Portable launcher (same binary; run it directly) |
+
+Both files are the same release build (static C runtime, no VC++ Redistributable needed) under two names. Windows SmartScreen may warn because the binary is unsigned: choose **More info → Run anyway**.
 
 If a release has no asset yet, check the commit list or build from source below.
 
 ## Quick start (Windows)
 
-1. Download the `.exe` from Releases and run it.
-2. Open **Settings → Player name**, enter the name you want in game (for example `Arcadia`), then save.
+1. Download `horizon-launcher-setup.exe` from Releases and run it.
+2. Open **Settings → Player name**, enter the name you want in game (for example `Arcadia`), then save. Leave it empty and the game keeps the name it made for itself.
 3. Click **Install** (or **Download**) the first time: it fetches Minecraft 26.4.1 from Mojang and prepares the game files.
 4. Click **Play**.
 
-No Microsoft sign-in is required at any step.
+No Microsoft sign-in is required at any step. Online servers that check accounts, Realms, skins and capes still use Settings → Account.
 
 ## Build from source
 
