@@ -12,7 +12,9 @@ A ready-to-use Windows desktop build of **Horizon**, the Minecraft: Java Edition
 
 ## Download
 
-Prebuilt files are on the [Releases](https://github.com/ArcadiaUZ/horizon-desktop/releases) page:
+➡️ **[Download `horizon-launcher-0.2.0-windows-x64.exe`](https://github.com/ArcadiaUZ/horizon-desktop/releases/download/v0.2.0-desktop/horizon-launcher-0.2.0-windows-x64.exe)** (Windows x64, 128,991,232 bytes, SHA-256 `8AF0A9DA8493FEA739167F8E93EDEB52213A4CBA79DAC7F67D5215358ED295A5`).
+
+The executable is not stored in the Git tree (GitHub rejects files over 100 MB); it is published as a Release asset on the [Releases](https://github.com/ArcadiaUZ/horizon-desktop/releases) page:
 
 | File | What it is |
 |---|---|
