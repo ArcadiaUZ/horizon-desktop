@@ -8,18 +8,18 @@ A ready-to-use Windows desktop build of **Horizon**, the Minecraft: Java Edition
 
 - **Play without signing in.** The launcher goes straight to **Play** — no Microsoft account and no ownership screen. It plays under the **Player name** from Settings (with the name-derived offline UUID), or under the name the game saved for itself.
 - **Install / Download works for anyone.** Minecraft 26.4.1 is downloaded from Mojang's public files (version file, 67 libraries, client jar, 5,400+ assets) without an account, so a fresh launcher gets the game by itself. No separate Minecraft installation is required.
-- **Windows x64 desktop launcher** (version 0.2.0) with the changes above.
+- **Windows x64 desktop launcher** (version 0.2.141) with the changes above. Rebased on the latest upstream: it merges horizon-rust/horizon through launcher 0.2.140 while keeping every offline behaviour.
 
 ## Download
 
-➡️ **[Download `horizon-launcher-setup.exe`](https://github.com/ArcadiaUZ/horizon-desktop/releases/download/v0.2.0-desktop/horizon-launcher-setup.exe)** — Windows x64 installer (92,509,184 bytes, SHA-256 `FC4CAF3BFDC4857368F030C65F412EAE257BA98E234D3F914701D0E742FD39A0`).
+➡️ **[Download `horizon-launcher-setup.exe`](https://github.com/ArcadiaUZ/horizon-desktop/releases/download/v0.2.141-desktop/horizon-launcher-setup.exe)** — Windows x64 installer (93,231,104 bytes, SHA-256 `B1D717B4754589E37EB98128FED6844058C1DCD38DFD400721450CA1BA70E447`).
 
 The executable is not stored in the Git tree (GitHub rejects files over 100 MB); it is published as a Release asset on the [Releases](https://github.com/ArcadiaUZ/horizon-desktop/releases) page:
 
 | File | What it is |
 |---|---|
 | `horizon-launcher-setup.exe` | Installer: copies the launcher to `%LOCALAPPDATA%\Programs\Horizon Launcher`, makes Start menu and Desktop shortcuts and an Uninstall entry, then opens the launcher |
-| `horizon-launcher-0.2.0-windows-x64.exe` | Portable launcher (same binary; run it directly) |
+| `horizon-launcher-0.2.141-windows-x64.exe` | Portable launcher (same binary; run it directly) |
 
 Both files are the same release build (static C runtime, no VC++ Redistributable needed) under two names. Windows SmartScreen may warn because the binary is unsigned: choose **More info → Run anyway**.
 
